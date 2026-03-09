@@ -19,8 +19,8 @@ https://farizmuhamad.github.io/taskflow
 
 ## 🛠️ Built With
 
-* HTML5
-* CSS3
+* HTML
+* CSS
 * JavaScript
 
 ---
@@ -39,7 +39,9 @@ taskflow
 
 ## 📸 Preview
 
-(Add screenshot of your app here)
+---
+
+https://farizmuhamad.github.io/taskflow
 
 ---
 
