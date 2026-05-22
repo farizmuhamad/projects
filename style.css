@@ -1,237 +1,645 @@
-/* Reset some default styles */
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
+/* ==========================================================================
+   1. RESET BASE & VARIABEL GLOBAL STYLE
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* Body and Container */
-body{
-font-family: 'Segoe UI', sans-serif;
-background: linear-gradient(135deg,#0f172a,#1e293b,#334155);
-color:white;
-display:flex;
-justify-content:center;
-align-items:center;
-min-height:100vh;
-padding:20px;
-
-transition:background 0.3s, color 0.3s;
+body {
+    font-family: 'Segoe UI', -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    transition: background 0.3s, color 0.3s;
 }
 
-.container{
-width:100%;
-max-width: 420px;
-padding:30px;
-border-radius:16px;
-background:rgba(255,255,255,0.05);
-backdrop-filter:blur(10px);
-box-shadow:0 10px 30px rgba(0,0,0,0.4);
+/* Pengkondisian Variabel Mode Terang / Light Mode Tema Sebaliknya */
+body.dark {
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    color: #0f172a;
 }
 
-/* Header */
-h1{
-text-align:center;
-margin-bottom:20px;
+/* ==========================================================================
+   2. LOGIN SCREEN COMPONENT (AUTH CARD TAMPILAN AWAL)
+   ========================================================================== */
+.auth-card {
+    background: #1e1b4b;
+    border: 2px solid #4c1d95;
+    padding: 35px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 450px;
+    margin: 60px auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.3s ease;
 }
 
-/* Input section*/
-input,select{
-padding:12px 14px;
-border-radius:8px;
-border:none;
-background:#1e293b;
-color:white;
-font-size:15px;
+.auth-header {
+    text-align: center;
+    margin-bottom: 25px;
 }
 
-.input-section{
-display:grid;
-grid-template-columns: 1fr 110px 130px 80px;
-gap:8px;
-margin-bottom:15px;
+.auth-header h2 {
+    color: #a855f7;
+    font-size: 22px;
+    margin-bottom: 5px;
 }
 
-.input-section input,
-.input-section select{
-width:100%;
-box-sizing:border-box;
+.auth-header p {
+    font-size: 13px;
+    color: #94a3b8;
 }
 
-input[type="date"]{
-font-size:14px;
-}
-input[type="checkbox"]{
-cursor:pointer;
-transform:scale(1.2);
+.auth-body label {
+    font-size: 14px;
+    font-weight: 600;
 }
 
-#taskInput{
-font-size:16px;
-}
-#addTask{
-width:100%;
-font-weight:600;
-}
-
-.priority-high{
-color:#ef4444;
-font-weight:bold;
-}
-
-.priority-medium{
-color:#facc15;
-font-weight:bold;
-}
-
-.priority-low{
-color:#22c55e;
-font-weight:bold;
+/* ==========================================================================
+   3. GRID ARSITEKTUR TATA LETAK UTAMA (MAIN LAYOUT HOUSING)
+   ========================================================================== */
+.container {
+    width: 100%;
+    max-width: 1050px;
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    gap: 25px;
+    padding: 25px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.progress-container{
-margin-top:20px;
+body.dark .container {
+    background: #ffffff;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-.progress-bar{
-width:100%;
-height:10px;
-background:#1e293b;
-border-radius:10px;
-overflow:hidden;
+/* Pengaturan Blok Navigasi Kiri (Sidebar Control) */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    padding-right: 20px;
 }
 
-.stats{
-margin-top:20px;
-display:flex;
-justify-content:space-between;
-font-size:14px;
+body.dark .sidebar {
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-#progressFill{
-height:100%;
-width:0%;
-background:#3b82f6;
-transition:0.3s;
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-/* Controls */
-.controls{
-margin-top:20px;
-display:flex;
-flex-direction:column;
-gap:10px;
+/* Pengaturan Ruang Papan Tugas Kanan (Main Board Workspace) */
+.main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
-.filters{
-display:flex;
-gap:10px;
+/* ==========================================================================
+   4. INTERAKSI ELEMEN INPUT & CONTROL FIELD FORM
+   ========================================================================== */
+input, select {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #1e293b;
+    color: white;
+    font-size: 14px;
+    width: 100%;
+    outline: none;
+    transition: 0.2s;
 }
 
-.filters button{
-background:#3b82f6;
-border:none;
-padding:6px 10px;
-border-radius:6px;
-cursor:pointer;
+body.dark input, body.dark select {
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
 }
 
-#searchInput{
-padding:8px;
-border-radius:6px;
-border:none;
+input:focus, select:focus {
+    border-color: #3b82f6;
 }
 
-.dark{
-background:#f1f5f9;
-color:#0f172a;
+/* Grid Pembagi Lajur Pembentukan Tugas Baru */
+.input-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    align-items: center;
+    gap: 10px;
 }
 
-.dark .container{
-background:#ffffff;
+/* Penyelarasan Box Baris Tombol Checklist Rutinitas */
+.routine-checkbox-container {
+    margin-top: -10px; 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    font-size: 13px; 
+    opacity: 0.8; 
+    padding-left: 5px;
 }
 
-.dark li{
-background:#e2e8f0;
-}
-
-/* select */
-select{
-padding:8px;
-border-radius:6px;
-border:none;
-}
-
-/* Button */
-button{
-padding:10px 14px;
-border:none;
-border-radius:8px;
-background:linear-gradient(45deg,#3b82f6,#2563eb);
-color:white;
-cursor:pointer;
-transition:0.2s;
-}
-
-button:hover{
-transform:scale(1.05);
-}
-/* ul and li */
-ul{
-margin-top:20px;
-list-style:none;
-}
-
-li{
-background:rgba(255,255,255,0.08);
-padding:12px;
-margin-bottom:10px;
-border-radius:10px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-transition:0.3s;
-
-animation:fadeIn 0.3s ease;
-}
-@keyframes fadeIn{
-from{
-opacity:0;
-transform:translateY(10px);
-}
-to{
-opacity:1;
-transform:translateY(0);
-}
-}
-
-li:hover{
-transform: translateY(-2px);
-}
-/* Completed */
-.completed{
-text-decoration: line-through;
-opacity:0.6;
-}
-
-.task-left{
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-
-.delete-btn{
-    background:#ef4444;
-    padding: 5px 8px;
-    border-radius: 5px;
+.routine-checkbox-container input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
     cursor: pointer;
 }
 
-/* Responsive */
-@media (max-width: 500px) {
-
-.input-section{
-grid-template-columns: 1fr;
+.routine-checkbox-container label {
+    cursor: pointer;
 }
 
+/* ==========================================================================
+   5. TOMBOL KONTROL UTAMA & STATUS FILTRASI QUEST
+   ========================================================================== */
+button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #3b82f6, #2563eb);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.03);
+    opacity: 0.9;
+}
+
+button#addTask {
+    background: #3b82f6;
+}
+
+.logout-btn {
+    background: #475569 !important;
+    font-size: 12px;
+    padding: 8px;
+    margin-top: auto;
+}
+
+.filters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-btn {
+    background: transparent;
+    color: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    text-align: left;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+body.dark .filter-btn {
+    border: 1px solid #cbd5e1;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+}
+
+/* ==========================================================================
+   6. RPG BAR STATUS PAHLAWAN & ANIMASI INDIKATOR LEVEL EXP/HP
+   ========================================================================== */
+.rpg-status-box {
+    background: linear-gradient(135deg, #1e1b4b, #311042);
+    border: 1px solid #581c87;
+    padding: 15px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+body.dark .rpg-status-box {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    border: 1px solid #22c55e;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.1);
+}
+
+.avatar {
+    font-size: 32px;
+    background: #4c1d95;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    border: 2px solid #a855f7;
+}
+
+body.dark .avatar {
+    background: #22c55e;
+    border: 2px solid #16a34a;
+}
+
+.hero-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-name {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.hero-level {
+    font-size: 12px;
+    color: #c084fc;
+    font-weight: 800;
+}
+
+body.dark .hero-level {
+    color: #16a34a;
+}
+
+.hero-score {
+    font-size: 11px;
+    opacity: 0.9;
+    color: #facc15;
+}
+
+body.dark .hero-score {
+    color: #b45309;
+}
+
+.stat-bar-container {
+    grid-column: span 2;
+    margin-top: 5px;
+}
+
+.stat-bar-container small {
+    font-size: 11px;
+    display: block;
+    margin-bottom: 3px;
+    font-weight: 600;
+}
+
+.bar-border {
+    width: 100%;
+    height: 10px;
+    background: #0f172a;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark .bar-border {
+    background: #cbd5e1;
+    border: none;
+}
+
+.hp-bar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ef4444, #f87171);
+    transition: width 0.4s ease;
+}
+
+.exp-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #a855f7, #ec4899);
+    transition: width 0.4s ease;
+}
+
+/* ==========================================================================
+   7. KOTAK PAPAN PERINGKAT PEMAIN (LEADERBOARD SYSTEM PANEL)
+   ========================================================================== */
+.leaderboard-box {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+body.dark .leaderboard-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.leaderboard-box h4 {
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #cbd5e1;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+body.dark .leaderboard-box h4 {
+    color: #475569;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+body.dark .leaderboard-item {
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+}
+
+.leaderboard-item:last-child {
+    border-bottom: none;
+}
+
+.score-tag {
+    color: #facc15;
+    font-weight: bold;
+}
+
+body.dark .score-tag {
+    color: #b45309;
+}
+
+/* ==========================================================================
+   8. BOX WRAPPER ANALITIK GRAFIK TREN MINGGUAN (CHART BOX PANEL)
+   ========================================================================== */
+.analytics-box {
+    padding: 12px; 
+    background: rgba(0,0,0,0.2); 
+    border-radius: 8px; 
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.analytics-box h4 {
+    font-size: 13px; 
+    margin-bottom: 10px; 
+    color: #cbd5e1; 
+    text-transform: uppercase;
+}
+
+body.dark .analytics-box {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+body.dark .analytics-box h4 {
+    color: #475569 !important;
+}
+
+/* ==========================================================================
+   9. INTEGRASI FITUR 3: BLOK PANEL DATA BACKUP & RESTORE JSON FILE
+   ========================================================================== */
+.data-management-box {
+    padding: 10px; 
+    background: rgba(0,0,0,0.15); 
+    border-radius: 8px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 8px;
+}
+
+body.dark .data-management-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+}
+
+.data-management-box span {
+    font-size: 11px; 
+    color: #94a3b8; 
+    font-weight: bold; 
+    text-transform: uppercase;
+}
+
+body.dark .data-management-box span {
+    color: #64748b;
+}
+
+.data-btn-group {
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 6px;
+}
+
+.data-btn-group button {
+    font-size: 11px; 
+    padding: 6px;
+}
+
+#importBtn {
+    background: #0ea5e9;
+}
+
+/* ==========================================================================
+   10. PAPAN DAFTAR QUEST UTAMA & LENCANA DETAIL BADGES
+   ========================================================================== */
+ul {
+    list-style: none;
+    max-height: 520px;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+li {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.2s ease;
+}
+
+body.dark li {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+/* INTEGRASI FITUR 2: Pembatas Garis Tepi Kiri Kategori */
+li.tag-kuliah { border-left: 6px solid #3b82f6 !important; }
+li.tag-rumah { border-left: 6px solid #22c55e !important; }
+li.tag-kerja { border-left: 6px solid #eab308 !important; }
+
+.task-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+}
+
+.task-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.task-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.task-title {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.task-title.completed {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.category-tag {
+    font-size: 11px; 
+    padding: 2px 6px; 
+    background: rgba(255,255,255,0.1); 
+    border-radius: 4px; 
+    margin-right: 6px;
+    font-weight: 600;
+}
+
+body.dark .category-tag {
+    background: #cbd5e1;
+    color: #1e293b;
+}
+
+.task-badges {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-badge {
+    opacity: 0.7;
+    font-size: 11px;
+}
+
+/* Bobot Warna Lencana Tingkat Kepentingan Otomatis */
+.priority-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.priority-high { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+.priority-medium { background: rgba(250, 204, 21, 0.2); color: #facc15; }
+.priority-low { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+
+body.dark .priority-high { background: #fee2e2; color: #b91c1c; }
+body.dark .priority-medium { background: #fef9c3; color: #a16207; }
+body.dark .priority-low { background: #dcfce7; color: #15803d; }
+
+.routine-tag {
+    font-size: 10px; 
+    background: #4f46e5; 
+    color: white; 
+    padding: 2px 6px; 
+    border-radius: 4px; 
+    font-weight: bold;
+}
+
+/* INTEGRASI FITUR 4: Lencana Bara Api Penunjuk Konsistensi Streak Berulang */
+.streak-badge {
+    font-size: 10px;
+    background: linear-gradient(45deg, #f97316, #ef4444);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+    animation: pulseStreak 1.5s infinite alternate;
+}
+
+@keyframes pulseStreak {
+    from { transform: scale(1); }
+    to { transform: scale(1.03); }
+}
+
+.delete-btn {
+    background: transparent !important;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+}
+
+.delete-btn:hover {
+    transform: scale(1.2);
+}
+
+/* ==========================================================================
+   11. KELAS UTILITAS ANIMASI & OPTIMALISASI LAYAR MOBILE RESPONSIVE
+   ========================================================================== */
+.hidden {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsivitas Layar Handphone Pintar (Media Query) */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 15px;
+    }
+
+    .sidebar {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding-bottom: 20px;
+    }
+
+    body.dark .sidebar {
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .input-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .logout-btn {
+        margin-top: 15px;
+    }
 }

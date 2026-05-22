@@ -1,76 +1,119 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>TaskFlow - To Do List</title>
-
-<link rel="stylesheet" href="style.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow RPG - Edisi Tugas Akhir IMK</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
-<div class="container">
-
-<h1>TaskFlow</h1>
-
-<div class="input-section">
-
-<input type="text" id="taskInput" placeholder="Add new task...">
-
-<select id="priorityInput">
-<option value="high">High</option>
-<option value="medium">Medium</option>
-<option value="low">Low</option>
-</select>
-
-<input type="date" id="dateInput">
-
-<button id="addTask">Add</button>
-
+<div id="authScreen" class="auth-card">
+    <div class="auth-header">
+        <h2>⚔️ Selamat Datang di TaskFlow RPG</h2>
+        <p>Ubah tugas kuliahmu menjadi petualangan epik!</p>
+    </div>
+    <div class="auth-body">
+        <label for="usernameInput">Masukkan Nama Hero / Akun Kamu:</label>
+        <input type="text" id="usernameInput" placeholder="Contoh: Hero_Rian">
+        
+        <label for="avatarSelect" style="margin-top: 15px; display: block;">Pilih Kelas Karakter:</label>
+        <select id="avatarSelect">
+            <option value="🧙‍♂️">🧙‍♂️ Mage (Pemrogram)</option>
+            <option value="⚔️">⚔️ Warrior (Analis Sistem)</option>
+            <option value="🥷">🥷 Rogue (UI/UX Designer)</option>
+            <option value="🧝‍♂️">🧝‍♂️ Elf (QA Engineer)</option>
+        </select>
+        <button id="startJourneyBtn" style="margin-top: 25px; width: 100%;">Mulai Petualangan</button>
+    </div>
 </div>
 
-<div class="controls">
+<div id="mainDashboard" class="container hidden">
+    
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>⚡ TaskFlow RPG</h3>
+            <button id="darkModeToggle">🌙</button>
+        </div>
 
-<input type="text" id="searchInput" placeholder="Search task...">
+        <div class="rpg-status-box">
+            <div class="avatar" id="heroAvatar">🧙‍♂️</div>
+            <div class="hero-info">
+                <p class="hero-name" id="heroName">Hero Pemrogram</p>
+                <p class="hero-level">Level <span id="heroLevel">1</span></p>
+                <small class="hero-score">Skor: <span id="heroScore">0</span> Pts</small>
+            </div>
+            
+            <div class="stat-bar-container">
+                <small>HP (Kesehatan): <span id="hpText">100</span>/100</small>
+                <div class="bar-border"><div id="hpFill" class="hp-bar"></div></div>
+            </div>
 
-<div class="filters">
+            <div class="stat-bar-container">
+                <small>EXP: <span id="expText">0</span>/100</small>
+                <div class="bar-border"><div id="expFill" class="exp-bar"></div></div>
+            </div>
+        </div>
 
-<button onclick="filterTasks('all')">All</button>
-<button onclick="filterTasks('pending')">Pending</button>
-<button onclick="filterTasks('completed')">Completed</button>
+        <div class="leaderboard-box">
+            <h4>🏆 Papan Peringkat</h4>
+            <ol id="leaderboardList"></ol>
+        </div>
 
-</div>
+        <div class="analytics-box">
+            <h4>📊 Tren 7 Hari Terakhir</h4>
+            <canvas id="productivityChart" width="100" height="70"></canvas>
+        </div>
 
-<button id="darkModeToggle">🌙</button>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari quest/tugas...">
+        </div>
 
-</div>
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterTasks('all', this)">Semua Quest</button>
+            <button class="filter-btn" onclick="filterTasks('pending', this)">Tertunda</button>
+            <button class="filter-btn" onclick="filterTasks('completed', this)">Selesai</button>
+        </div>
+        
+        <div class="data-management-box">
+            <span>💾 Pengelolaan Data</span>
+            <div class="data-btn-group">
+                <button id="exportBtn" onclick="exportDataHero()">📥 Backup</button>
+                <button id="importBtn" onclick="triggerImportClick()">📤 Restore</button>
+            </div>
+            <input type="file" id="importFileInput" accept=".json" onchange="importDataHero(event)">
+        </div>
+        
+        <button id="logoutBtn" class="logout-btn">Keluar Karakter</button>
+    </div>
 
-<div class="progress-container">
+    <div class="main">
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="Tulis tugas baru sebagai Quest...">
+            
+            <select id="categoryInput">
+                <option value="📝 Kuliah">📝 Kuliah</option>
+                <option value="🏠 Rumah">🏠 Rumah</option>
+                <option value="💼 Kerja">💼 Kerja</option>
+            </select>
 
-<p id="progressText">Progress 0%</p>
+            <input type="date" id="dateInput">
+            <button id="addTask">Terima Quest</button>
+        </div>
 
-<div class="progress-bar">
-<div class="stats">
+        <div class="routine-checkbox-container">
+            <input type="checkbox" id="routineInput">
+            <label for="routineInput">🔁 Set sebagai Rutinitas Harian (Otomatis muncul kembali & di-reset setiap hari baru)</label>
+        </div>
 
-<div>Total Tasks: <span id="totalTasks">0</span></div>
-
-<div>Completed: <span id="completedTasks">0</span></div>
-
-<div>Pending: <span id="pendingTasks">0</span></div>
-
-</div>
-<div id="progressFill"></div>
-</div>
-
-</div>
-
-<ul id="taskList"></ul>
+        <ul id="taskList"></ul>
+    </div>
 
 </div>
 
 <script src="script.js"></script>
-
 </body>
 </html>
